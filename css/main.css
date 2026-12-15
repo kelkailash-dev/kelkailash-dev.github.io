@@ -1,0 +1,313 @@
+/* ============================================================
+   Simon Kwan & Associates Ltd. — static site
+   Design language replicated from the Wix site:
+   minimal, white, navy #132C4D, light blue #ABD1FF,
+   Avenir Light, wide letter-spacing, bilingual.
+   ============================================================ */
+
+/* Avenir — the exact webfonts used by the Wix original (self-hosted) */
+@font-face {
+  font-family: "Avenir Light";
+  font-style: normal; font-weight: 400;
+  src: url("/fonts/avenir-light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Avenir Heavy";
+  font-style: normal; font-weight: 400;
+  src: url("/fonts/avenir-heavy.woff2") format("woff2");
+}
+
+:root {
+  --navy:        #132C4D;   /* 19,44,77  — brand (color_36) */
+  --navy-soft:   #29538B;   /* 41,83,139 — color_43, category labels */
+  --blue:        #5B88DC;   /* 91,136,220 */
+  --sky:         #00ACF5;   /* bullet accent */
+  --light-blue:  #ABD1FF;   /* 171,209,255 — color_39, years / accents */
+  --slate:       #4E617A;   /* 78,97,122 — color_15, slideshow info text */
+  --white:       #FFFFFF;
+  --gap:         2px;
+  --header-h:    92px;
+  --font-latin:  "Avenir Light", "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heavy:  "Avenir Heavy", "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-cjk:    "PingFang HK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-display:"Anton", Impact, "Arial Narrow Bold", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-latin), var(--font-cjk);
+  font-weight: 300;
+  color: var(--navy);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; }
+a { color: inherit; text-decoration: none; cursor: pointer; }
+
+/* ---------------- Header (pinned top, as on the Wix original) ---------------- */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 20px;
+  pointer-events: none;
+}
+.site-header > * { pointer-events: auto; }
+.site-header .logo img { width: 205px; height: 94px; }
+.site-header .logo:hover img { opacity: .85; }
+
+.main-nav { display: flex; gap: 34px; }
+.main-nav a {
+  font-family: var(--font-latin);
+  font-size: 15px; letter-spacing: .1em; line-height: 1;
+  color: var(--navy);
+}
+
+/* ---------------- Pinned contact block (bottom-left, as on the Wix original) ---------------- */
+.pinned-contact {
+  position: fixed; left: 20px; bottom: 10px; z-index: 55;
+  max-width: 591px;
+  font-size: 13px; line-height: 19.5px; letter-spacing: .15em;
+  color: var(--navy); text-align: left;
+}
+.pinned-contact p { margin: 0; }
+.pinned-contact a:hover { color: var(--blue); }
+
+/* ============================================================
+   HOME — full screen slideshow
+   ============================================================ */
+.slideshow { position: relative; height: 760px; overflow: hidden; background: var(--white); }
+.slide {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity 2s ease;   /* Wix crossfade: --transition-duration 2000ms */
+  cursor: pointer;
+}
+.slide.active { opacity: 1; }
+.slide img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+/* hover-revealed project title (Avenir Heavy 17px, slate — as on Wix) */
+.slide-title {
+  position: absolute; right: 10px; bottom: 34px; z-index: 3;
+  max-width: 70%; text-align: right; white-space: pre-line;
+  font-family: var(--font-heavy);
+  font-size: 17px; line-height: 1.4em;
+  color: var(--slate);
+  opacity: 0; transition: opacity .5s ease;
+}
+.slideshow:hover .slide-title { opacity: 1; }
+
+.slide-counter {
+  position: absolute; right: 10px; bottom: 9px; z-index: 3;
+  font-family: arial, helvetica, sans-serif;
+  font-size: 12px; text-align: right;
+  color: var(--slate);
+  opacity: 0; transition: opacity .5s ease;
+}
+.slideshow:hover .slide-counter { opacity: 1; }
+.slide-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 46px; height: 70px; border: 0; background: transparent;
+  color: rgba(255,255,255,.75); font-size: 30px; font-weight: 200;
+  opacity: 0; transition: opacity .3s;
+}
+.slideshow:hover .slide-arrow { opacity: 1; }
+.slide-arrow:hover { color: #fff; }
+.slide-arrow.prev { left: 8px; }
+.slide-arrow.next { right: 8px; }
+
+/* ============================================================
+   PROJECTS — one-row horizontal sliders (Wix pro-gallery replica)
+   Live settings: height 250px, native aspect ratios, imageMargin 1,
+   arrowsSize 23 (hover-revealed), titlePlacement SHOW_ON_HOVER,
+   enableInfiniteScroll true, one-row slider.
+   ============================================================ */
+.projects { padding: calc(var(--header-h) + 26px) 0 130px; }
+.cat-label {
+  text-align: center;
+  padding: 0 4px 10px;
+  font-size: 15px; line-height: 1.4em; letter-spacing: .3em;
+  color: var(--navy-soft);
+}
+.cat-label .bullet { color: var(--sky); letter-spacing: .1em; padding: 0 .4em; }
+.cat-label .en { letter-spacing: .3em; }
+
+/* auto-looping row (conveyor belt) — images keep native aspect at
+   fixed 250px height, 1px gaps; JS clones the track for a seamless loop */
+.grow {
+  position: relative;
+  overflow: hidden;
+}
+
+.grow .track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--gap);
+  width: max-content;
+  will-change: transform;
+  animation: marquee var(--dur, 60s) linear infinite;
+}
+.grow:hover .track { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--shift, -50%)); }
+}
+
+.grow .cell {
+  position: relative;
+  height: 250px;
+  flex: 0 0 auto;   /* width set per-image by JS from native aspect ratio */
+  overflow: hidden;
+  background: #E8EDF3;
+  cursor: pointer;
+}
+.grow .cell img {
+  height: 250px;
+  width: auto;
+  max-width: none;
+}
+
+/* title on hover (Wix: SHOW_ON_HOVER) */
+.grow .cell .cap {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 26px 12px 8px;
+  background: linear-gradient(transparent, rgba(12,29,50,.72));
+  color: #fff; font-size: 12px; letter-spacing: .08em;
+  opacity: 0; transition: opacity .3s;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-align: left;
+}
+.grow .cell:hover .cap { opacity: 1; }
+
+/* ============================================================
+   AWARDS — centred typographic list
+   ============================================================ */
+.awards { padding: calc(var(--header-h) + 40px) 20px 110px; }
+.awards .page-title {
+  text-align: center; font-size: 22px; letter-spacing: normal;
+  color: var(--navy); margin-bottom: 34px; font-weight: 300;
+}
+.awards .page-title .bullet { color: var(--sky); padding: 0 .4em; }
+.awards .year {
+  font-family: var(--font-display), var(--font-latin);
+  font-weight: 400;
+  text-align: center;
+  font-size: 50px; letter-spacing: normal;
+  color: var(--light-blue);
+  margin: 34px 0 12px;
+}
+.awards .year:first-of-type { margin-top: 8px; }
+.award-entry {
+  text-align: center;
+  max-width: 760px; margin: 0 auto 21px;
+  font-size: 15px; line-height: 21px;   /* Wix font_8: 15px/1.4em */
+  color: var(--navy);
+}
+.award-entry .zh, .award-entry .en { color: var(--navy); }
+.award-entry .en em { font-style: normal; }
+
+/* ============================================================
+   BLOG / NEWS — empty state
+   ============================================================ */
+.news { padding: calc(var(--header-h) + 30px) 20px; min-height: 70vh; }
+.news .crumb { font-size: 13px; letter-spacing: .15em; color: var(--slate); padding: 14px 0 60px; }
+.news h1 { font-size: 38px; font-weight: 300; letter-spacing: .12em; color: var(--navy); margin-bottom: 40vh; }
+.news .soon { text-align: center; }
+.news .soon .big { font-size: 30px; color: var(--slate); margin-bottom: 14px; }
+.news .soon .small { font-size: 14px; color: var(--slate); }
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(12, 29, 50, .94);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; visibility: hidden; transition: opacity .3s;
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox .lb-img-wrap {
+  flex: 1; width: 100%; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.lightbox img {
+  max-width: 92vw; max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 18px 60px rgba(0,0,0,.5);
+}
+.lb-meta {
+  width: 100%; max-width: 780px;
+  padding: 18px 12px 8px;
+  text-align: center;
+}
+.lb-meta .lb-title .zh { display: block; font-size: 19px; letter-spacing: .12em; color: #fff; }
+.lb-meta .lb-title .en { display: block; font-size: 15px; letter-spacing: .1em; color: var(--light-blue); margin-top: 2px; }
+.lb-meta .lb-desc {
+  margin-top: 12px; font-size: 13px; line-height: 1.8;
+  color: rgba(255,255,255,.78); letter-spacing: .04em;
+  max-height: 130px; overflow-y: auto;
+  text-align: left;   /* Wix original: left-justified description */
+}
+/* copyright line pinned as the footer of every expanded project */
+.lb-meta .lb-desc .lb-copy {
+  display: block;
+  margin-top: 14px; padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,.18);
+  color: rgba(255,255,255,.6);
+  white-space: pre;   /* preserve the word/letter spacing */
+}
+.lb-close {
+  position: absolute; top: 14px; right: 18px;
+  background: none; border: 0; color: #fff; font-size: 30px; font-weight: 200;
+  line-height: 1; padding: 8px;
+}
+.lb-close:hover { color: var(--light-blue); }
+.lb-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; color: rgba(255,255,255,.8);
+  font-size: 40px; font-weight: 200; padding: 10px 16px;
+}
+.lb-arrow:hover { color: #fff; }
+.lb-arrow.prev { left: 4px; }
+.lb-arrow.next { right: 4px; }
+.lb-count {
+  position: absolute; bottom: 14px; right: 20px;
+  color: var(--light-blue); font-size: 12px; letter-spacing: .25em;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 820px) {
+  .site-header { padding: 14px; }
+  .site-header .logo img { width: 137px; height: 63px; }
+  .main-nav { gap: 12px; }
+  .main-nav a { font-size: 11px; letter-spacing: .08em; line-height: 1.9; }
+
+  .grow .cell { height: 62vw; max-height: 420px; }
+  .grow .cell img { height: 62vw; max-height: 420px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grow .track { animation: none; }
+  }
+
+  .pinned-contact { left: 14px; bottom: 8px; font-size: 11px; line-height: 16px; max-width: calc(100vw - 28px); }
+
+  .awards .year { font-size: 34px; }
+  .award-entry { font-size: 13.5px; line-height: 1.6; }
+  .awards .page-title { font-size: 18px; }
+
+  .news h1 { font-size: 30px; margin-bottom: 24vh; }
+
+  .lb-meta .lb-title .zh { font-size: 16px; }
+  .lb-meta .lb-desc { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .slide { transition: none; }
+  .slide.active img { animation: none; }
+}

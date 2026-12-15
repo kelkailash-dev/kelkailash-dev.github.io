@@ -1,0 +1,10 @@
+.DS_Store
+._*
+.preview-*.png
+.lightbox-check*.png
+
+# Original full-resolution Wix downloads (~108 MB) — not referenced by the
+# site. Kept locally as the master archive; regenerate img/web/ from these
+# if images ever need re-optimising. See content/download_list.txt.
+/img/7e6e01_*~mv2.png
+/img/7e6e01_*~mv2.jpg
